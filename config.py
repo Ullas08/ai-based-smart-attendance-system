@@ -8,17 +8,25 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def required_setting(name, minimum_length):
+    value = os.getenv(name, "")
+    if len(value) < minimum_length or value.lower().startswith(("change-me", "replace-me", "your-production")):
+        raise RuntimeError(f"Set {name} in .env before starting the attendance demo.")
+    return value
+
+
 class Config:
     # Flask
-    SECRET_KEY = os.getenv('SECRET_KEY', 'change-me-in-production-abc123xyz789')
-    DEBUG = os.getenv('FLASK_DEBUG', 'True').lower() == 'true'
+    SECRET_KEY = required_setting("SECRET_KEY", 32)
+    DEBUG = os.getenv("FLASK_DEBUG", "False").lower() == "true"
     
     # Database
     DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'attendance.db')
     
     # Admin defaults
     ADMIN_USERNAME = os.getenv('ADMIN_USERNAME', 'admin')
-    ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'Admin@123')
+    ADMIN_PASSWORD = required_setting("ADMIN_PASSWORD", 12)
     
     # AI / Face Recognition
     CONFIDENCE_THRESHOLD = float(os.getenv('CONFIDENCE_THRESHOLD', 0.75))
