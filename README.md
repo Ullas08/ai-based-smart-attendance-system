@@ -1,5 +1,9 @@
 # AI-Based Smart Attendance System
 
+> Academic attendance prototype | Python · Flask · OpenCV · TensorFlow · SQLite
+
+**Verified evidence:** 12 functional checks passed using an isolated synthetic database. Biometric recognition accuracy has not been measured.
+
 ## 1. Problem statement
 Manual attendance tracking can be time-consuming and error-prone. This academic prototype explores a computer-vision workflow for assistive attendance recording, student registration and reporting. It is not a validated production biometric identification system.
 
@@ -14,6 +18,19 @@ The project combines a local Flask application, webcam-assisted face detection, 
 5. Review attendance records, prevent repeated daily entries and export reports (Excel, CSV or PDF).
 
 The application also includes an administrator dashboard, student management, date/department filtering, and light/dark themes.
+
+### Project workflow
+
+```mermaid
+flowchart LR
+    A["Consented demo enrollment"] --> B["Face capture and preparation"]
+    B --> C["Local CNN training"]
+    D["Live webcam input"] --> E["Face detection"]
+    C --> F["Recognition"]
+    E --> F
+    F --> G["Threshold and manual review"]
+    G --> H["SQLite attendance and reports"]
+```
 
 ## 4. Technologies and architecture
 - Python, Flask, OpenCV, TensorFlow/Keras and SQLite
