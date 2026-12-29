@@ -73,7 +73,7 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and sign in with the adminis
 | Admins | Administrator username, hashed password and role |
 
 ## 6. Results and demonstration status
-The source implements student management, webcam capture, training, recognition, attendance recording and report export. Independent test results, measured recognition accuracy and a privacy-safe demonstration screenshot are not currently documented in this repository. The setup/security changes have not been executed with a webcam or live biometric dataset in this update.
+The source implements student management, webcam capture, training, recognition, attendance recording and report export. Independent test results and measured recognition accuracy are not currently documented. The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the locally run dashboard with an empty demo database (zero registered students and no real attendance records); it is not a validated recognition result. The setup/security changes have not been executed with a webcam or live biometric dataset in this update.
 
 ## 7. Limitations and next steps
 - Results may vary with lighting, pose, image quality, participant diversity and camera hardware.
@@ -95,4 +95,6 @@ The source implements student management, webcam capture, training, recognition,
 | `dataset/`, `trained_models/`, `uploads/` | Local generated files, excluded from Git |
 
 ## 9. References and acknowledgments
+
+Original collaborative contribution records are preserved in the [archived Git history](https://github.com/Ullas08/ai-based-smart-attendance-system/tree/archive/original-history-2026-12-29). The current main branch is a consolidated project snapshot; it should not be interpreted as evidence of sole authorship.
 TensorFlow/Keras, OpenCV, Flask, Bootstrap and Chart.js. The original README described an MIT license; no separate license file was identified in the repository root. Verify licensing before redistributing the code.
