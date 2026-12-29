@@ -28,7 +28,7 @@ flowchart LR
     D["Live webcam input"] --> E["Face detection"]
     C --> F["Recognition"]
     E --> F
-    F --> G["Threshold and manual review"]
+    F --> G["Threshold and unknown-face fallback"]
     G --> H["SQLite attendance and reports"]
 ```
 
