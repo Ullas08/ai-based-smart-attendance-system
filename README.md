@@ -1,332 +1,98 @@
 # AI-Based Smart Attendance System
 
-> **Production-ready AI-powered attendance system using real-time facial recognition**
+## 1. Problem statement
+Manual attendance tracking can be time-consuming and error-prone. This academic prototype explores a computer-vision workflow for assistive attendance recording, student registration and reporting. It is not a validated production biometric identification system.
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
-![Flask](https://img.shields.io/badge/Flask-3.0-green.svg)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.16-orange.svg)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.10-red.svg)
-![SQLite](https://img.shields.io/badge/Database-SQLite-lightblue.svg)
+## 2. Objective and dataset
+The project combines a local Flask application, webcam-assisted face detection, a convolutional neural network and SQLite-backed attendance records. Training data are collected locally from consenting participants; no student face images or attendance records should be uploaded to the public repository. Use synthetic or consented demo data only.
 
----
+## 3. Methodology and features
+1. Register a demo student and capture authorized face images with a webcam.
+2. Detect frontal faces using OpenCV Haar cascades and prepare images for the CNN.
+3. Train the classifier with locally collected images and data augmentation.
+4. Run live recognition with a configurable confidence threshold and an unknown-face fallback.
+5. Review attendance records, prevent repeated daily entries and export reports (Excel, CSV or PDF).
 
-## Features
+The application also includes an administrator dashboard, student management, date/department filtering, and light/dark themes.
 
-- **Real-time Facial Recognition** — OpenCV Haar Cascade + TensorFlow CNN
-- **Admin Dashboard** — Stats, charts, quick actions
-- **Student Management** — Add/Edit/Delete with face dataset capture
-- **Webcam Face Capture** — 30–100 images with live auto-capture
-- **CNN Model Training** — 3-block ConvNet with data augmentation, early stopping
-- **Attendance Tracking** — Once per day, duplicate prevention
-- **Search & Filter** — By date, student, department
-- **Export Reports** — Excel (.xlsx), CSV, PDF
-- **Dark/Light Mode** — Persistent theme preference
-- **Responsive UI** — Desktop, tablet, mobile friendly
-- **Security** — bcrypt password hashing, session auth, parameterized SQL queries
+## 4. Technologies and architecture
+- Python, Flask, OpenCV, TensorFlow/Keras and SQLite
+- HTML, CSS, JavaScript, Bootstrap and Chart.js
+- bcrypt password hashing and Flask session authentication
 
----
-
-## Project Structure
-
-```
-AI-Based Smart Attendence/
-├── app.py                    # Flask application entry point
-├── config.py                 # Configuration & environment
-├── requirements.txt          # Python dependencies
-├── .env                      # Environment variables
-├── README.md
-│
-├── models/
-│   └── train_model.py        # CNN training pipeline
-│
-├── utils/
-│   ├── db.py                 # Database utilities
-│   ├── face_capture.py       # Webcam face capture
-│   ├── face_recognition_engine.py  # Recognition logic
-│   └── export_utils.py       # Excel/CSV/PDF export
-│
-├── routes/
-│   ├── auth.py               # Login/logout
-│   ├── dashboard.py          # Dashboard
-│   ├── students.py           # Student CRUD
-│   ├── attendance.py         # Attendance records
-│   ├── recognition.py        # Live recognition + training
-│   └── reports.py            # Export reports
-│
-├── templates/                # Jinja2 HTML templates
-│   ├── base.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── students.html
-│   ├── student_add.html
-│   ├── student_edit.html
-│   ├── capture.html
-│   ├── recognition.html
-│   ├── attendance.html
-│   ├── reports.html
-│   ├── 404.html
-│   └── 500.html
-│
-├── static/
-│   ├── css/style.css
-│   └── js/app.js
-│
-├── dataset/                  # Auto-created: student face images
-│   └── {student_id}/         # Per-student folder
-│       ├── 0001.jpg
-│       └── ...
-│
-└── trained_models/           # Auto-created: saved models
-    ├── face_model.h5
-    ├── label_map.npy
-    └── training_history.json
+### CNN design (documented project configuration)
+```text
+128 × 128 × 3 input
+  → Conv2D(32) + BatchNorm + MaxPool + Dropout(0.25)
+  → Conv2D(64) + BatchNorm + MaxPool + Dropout(0.25)
+  → Conv2D(128) + BatchNorm + MaxPool + Dropout(0.25)
+  → GlobalAveragePooling2D
+  → Dense(256) + BatchNorm + Dropout(0.5)
+  → Softmax(student classes)
 ```
 
----
+The original training configuration documents Adam (learning rate 0.001), categorical crossentropy, image augmentation, early stopping, learning-rate scheduling, model checkpointing and a 20% validation split. The default recognition threshold is 0.75; it does not establish identity certainty or model accuracy.
 
-## Quick Start
+## 5. Implementation and reproducibility
 
-### Prerequisites
+### Local installation
+Python 3.9+ and a webcam are required. Run from the repository root:
 
-- Python 3.9+
-- Webcam
-- Windows 10/11 or Linux
-
-### Windows Installation
-
-```powershell
-# 1. Navigate to project folder
-cd "AI-Based Smart Attendence"
-
-# 2. Create virtual environment
+```bash
+git clone https://github.com/Ullas08/ai-based-smart-attendance-system.git
+cd ai-based-smart-attendance-system
 python -m venv venv
-venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Configure environment (optional — defaults work out of the box)
-copy .env.example .env
-# Edit .env to change admin password, camera index, etc.
-
-# 5. Run the application
-python app.py
-```
-
-### Linux / macOS Installation
-
-```bash
-cd "AI-Based Smart Attendence"
-python3 -m venv venv
+# Linux / macOS
 source venv/bin/activate
+# Windows: venv\Scripts\activate
 pip install -r requirements.txt
+# Linux / macOS
+cp .env.example .env
+# Windows Command Prompt: copy .env.example .env
+```
+
+Edit the private local `.env` file before launching. Generate a random secret with `python -c "import secrets; print(secrets.token_hex(32))"` and set `SECRET_KEY` to that value. Set a unique administrator password of at least 12 characters and keep `FLASK_DEBUG=False`. Do not commit `.env`.
+
+```bash
 python app.py
 ```
 
-### Access the App
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and sign in with the administrator account configured locally. The application now binds to localhost by default and no longer logs default credentials. Existing databases may retain previously initialized administrator passwords; update those credentials separately before reuse.
 
-Open browser at: **http://127.0.0.1:5000**
+### Demonstration workflow
+- Add a synthetic or consenting demo participant under Students.
+- Capture the required local images (the default minimum is 30).
+- Train the model from the application, then start the local recognition demonstration.
+- Review any suggested attendance entry manually and export a report using non-sensitive demo records.
 
-Default login:
-- **Username:** `admin`
-- **Password:** `Admin@123`
+### Database design
+| Table | Purpose |
+| --- | --- |
+| Students | Local participant identifier, name, department, enrollment and training status |
+| Attendance | Student identifier, date, time, predicted confidence and status |
+| Admins | Administrator username, hashed password and role |
 
-> Change the admin password in `.env` for production use!
+## 6. Results and demonstration status
+The source implements student management, webcam capture, training, recognition, attendance recording and report export. Independent test results, measured recognition accuracy and a privacy-safe demonstration screenshot are not currently documented in this repository. The setup/security changes have not been executed with a webcam or live biometric dataset in this update.
 
----
+## 7. Limitations and next steps
+- Results may vary with lighting, pose, image quality, participant diversity and camera hardware.
+- Evaluate false acceptance, false rejection, per-class performance and unknown-person detection on independent, consented test data.
+- Do not use automatic recognition as the sole basis for attendance or other consequential decisions; provide a manual alternative and review.
+- Obtain informed consent, minimize retention, restrict access, and never commit face images, identifying records, trained biometric artifacts, databases, or credentials.
+- A real deployment requires a security and privacy review, stronger authentication and protection of stored data. The localhost demo is not a production deployment.
 
-## Usage Guide
+## 8. Repository structure
+| Path | Purpose |
+| --- | --- |
+| `app.py` | Flask application startup |
+| `config.py`, `.env.example` | Configuration and safe example values |
+| `models/` | Model training |
+| `utils/` | Database, webcam, recognition and export helpers |
+| `routes/` | Application endpoints |
+| `templates/`, `static/` | User interface |
+| `requirements.txt` | Dependencies |
+| `dataset/`, `trained_models/`, `uploads/` | Local generated files, excluded from Git |
 
-### 1. Add Students
-1. Go to **Students → Add Student**
-2. Fill in Student ID, Name, Department, Semester, Email, Phone
-3. Click **Add & Capture Face**
-
-### 2. Capture Face Images
-1. On the capture page, click **Start Camera**
-2. Click **Start Capturing** — auto-captures every 400ms
-3. Capture at least **30 images** (100 recommended)
-4. Vary your head angle and expressions for best accuracy
-
-### 3. Train the Model
-1. After capturing faces, click **Start Training**
-2. Training runs in background (may take 2–10 minutes)
-3. Model is automatically saved to `trained_models/`
-
-### 4. Start Attendance
-1. Go to **Live Recognition**
-2. Click **Start** to begin MJPEG video stream
-3. System auto-detects and recognizes faces
-4. Attendance is marked once per student per day
-
-### 5. View & Export Reports
-1. Go to **Attendance** to view/filter records
-2. Go to **Reports** to download Excel, CSV, or PDF
-
----
-
-## AI Architecture
-
-### Face Detection
-- **OpenCV Haar Cascade** (`haarcascade_frontalface_default.xml`)
-- Parameters: scaleFactor=1.1, minNeighbors=5, minSize=(60,60)
-
-### CNN Model Architecture
-```
-Input (128×128×3)
-  ↓ Conv2D(32) + BatchNorm + MaxPool + Dropout(0.25)
-  ↓ Conv2D(64) + BatchNorm + MaxPool + Dropout(0.25)
-  ↓ Conv2D(128) + BatchNorm + MaxPool + Dropout(0.25)
-  ↓ GlobalAveragePooling2D
-  ↓ Dense(256) + BatchNorm + Dropout(0.5)
-  ↓ Softmax(num_students)
-```
-
-### Training Settings
-- **Optimizer:** Adam (lr=1e-3)
-- **Loss:** Categorical Crossentropy
-- **Augmentation:** rotation ±20°, zoom 15%, flip, brightness
-- **Callbacks:** EarlyStopping (patience=8), ReduceLROnPlateau, ModelCheckpoint
-- **Validation split:** 20%
-
-### Recognition
-- Confidence threshold: **75%** (configurable in `.env`)
-- Faces below threshold → labeled "Unknown"
-- Multi-face support per frame
-
----
-
-## Security
-
-| Feature | Implementation |
-|---------|---------------|
-| Password Hashing | bcrypt |
-| Session Auth | Flask sessions |
-| SQL Injection | Parameterized queries only |
-| Input Validation | Server-side validation on all forms |
-| XSS Protection | Jinja2 auto-escaping |
-| File Upload | Type checking, size limits |
-
----
-
-## Configuration
-
-Edit `.env` file:
-
-```env
-SECRET_KEY=your-production-secret-key
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=Admin@123
-CONFIDENCE_THRESHOLD=0.75
-MIN_FACE_IMAGES=30
-MAX_FACE_IMAGES=100
-IMAGE_SIZE=128
-CAMERA_INDEX=0
-```
-
----
-
-## Database Schema
-
-### Students Table
-| Column | Type | Description |
-|--------|------|-------------|
-| id | INTEGER PK | Auto-increment |
-| student_id | TEXT UNIQUE | e.g., CS2024001 |
-| name | TEXT | Full name |
-| department | TEXT | Department name |
-| semester | TEXT | 1–8 |
-| email | TEXT | Optional |
-| phone | TEXT | Optional |
-| face_trained | INTEGER | 0/1 flag |
-| created_at | DATETIME | Registration time |
-
-### Attendance Table
-| Column | Type | Description |
-|--------|------|-------------|
-| id | INTEGER PK | Auto-increment |
-| student_id | TEXT | FK → students |
-| student_name | TEXT | Cached name |
-| department | TEXT | Cached dept |
-| date | TEXT | YYYY-MM-DD |
-| time | TEXT | HH:MM:SS |
-| confidence | REAL | CNN confidence 0–1 |
-| status | TEXT | Present |
-
-### Admins Table
-| Column | Type | Description |
-|--------|------|-------------|
-| id | INTEGER PK | Auto-increment |
-| username | TEXT UNIQUE | Admin username |
-| password_hash | TEXT | bcrypt hash |
-| role | TEXT | admin |
-
----
-
-## Troubleshooting
-
-**Camera not working?**
-- Check `CAMERA_INDEX` in `.env` (try 0, 1, 2)
-- Ensure no other application is using the camera
-- Windows: Check Camera privacy settings
-
-**Model not training?**
-- Ensure at least 1 student has ≥30 captured images
-- Check `dataset/` folder structure
-- TensorFlow GPU: Install `tensorflow-gpu` for faster training
-
-**Poor recognition accuracy?**
-- Capture more images (aim for 80–100)
-- Ensure good lighting during capture
-- Capture at same location as recognition
-- Retrain after adding new students
-
-**ImportError on startup?**
-```powershell
-pip install -r requirements.txt --upgrade
-```
-
----
-
-## Deployment (Production)
-
-### Windows (with Waitress)
-```powershell
-pip install waitress
-waitress-serve --port=5000 app:app
-```
-
-### Linux (with Gunicorn)
-```bash
-pip install gunicorn
-gunicorn -w 2 -b 0.0.0.0:5000 app:app
-```
-
-### Nginx Reverse Proxy
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.com;
-    location / {
-        proxy_pass http://127.0.0.1:5000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
-
----
-
-## License
-
-MIT License — Free for educational and commercial use.
-
----
-
-## Acknowledgments
-
-- TensorFlow / Keras — Deep learning framework
-- OpenCV — Computer vision library
-- Flask — Web framework
-- Bootstrap 5 — UI components
-- Chart.js — Analytics charts
+## 9. References and acknowledgments
+TensorFlow/Keras, OpenCV, Flask, Bootstrap and Chart.js. The original README described an MIT license; no separate license file was identified in the repository root. Verify licensing before redistributing the code.
