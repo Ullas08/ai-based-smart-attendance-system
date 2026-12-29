@@ -75,6 +75,6 @@ if __name__ == '__main__':
     print("=" * 60)
     print("  AI-Based Smart Attendance System")
     print("  URL: http://127.0.0.1:5000")
-    print(f"  Default Login: admin / Admin@123")
+    print(" Sign in with the administrator credentials configured in .env")
     print("=" * 60)
-    app.run(debug=Config.DEBUG, host='0.0.0.0', port=5000, threaded=True)
+    app.run(debug=Config.DEBUG, host='127.0.0.1', port=5000, threaded=True)
