@@ -75,6 +75,11 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and sign in with the adminis
 ## 6. Results and demonstration status
 The source implements student management, webcam capture, training, recognition, attendance recording and report export. Independent test results and measured recognition accuracy are not currently documented. The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the locally run dashboard with an empty demo database (zero registered students and no real attendance records); it is not a validated recognition result. The setup/security changes have not been executed with a webcam or live biometric dataset in this update.
 
+### Local functional verification (29 December 2026)
+Run `python smoke_test.py` from the repository root. **12 functional checks passed** in an isolated temporary SQLite database: authentication and access protection, dashboard rendering, synthetic student registration, duplicate student prevention, attendance insertion, duplicate daily attendance prevention, attendance counts, statistics and logout. No real student information or face images were used.
+
+The repository contains no trained face classifier or consented evaluation dataset, so recognition accuracy, false acceptance and false rejection have not been measured. The test does not validate a real-world biometric deployment.
+
 ## 7. Limitations and next steps
 - Results may vary with lighting, pose, image quality, participant diversity and camera hardware.
 - Evaluate false acceptance, false rejection, per-class performance and unknown-person detection on independent, consented test data.
