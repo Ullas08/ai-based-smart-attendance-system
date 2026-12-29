@@ -92,6 +92,12 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and sign in with the adminis
 ## 6. Results and demonstration status
 The source implements student management, webcam capture, training, recognition, attendance recording and report export. Independent test results and measured recognition accuracy are not currently documented. The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the locally run dashboard with an empty demo database (zero registered students and no real attendance records); it is not a validated recognition result. The setup/security changes have not been executed with a webcam or live biometric dataset in this update.
 
+### Application screenshot
+
+<img src="docs/screenshots/Smart_Attendance_Dashboard.png" alt="Smart Attendance dashboard with empty demo database" width="800">
+
+*Dashboard shown with zero registered students and no real attendance records; this is not evidence of recognition accuracy.*
+
 ### Local functional verification (29 December 2026)
 Run `python smoke_test.py` from the repository root. **12 functional checks passed** in an isolated temporary SQLite database: authentication and access protection, dashboard rendering, synthetic student registration, duplicate student prevention, attendance insertion, duplicate daily attendance prevention, attendance counts, statistics and logout. No real student information or face images were used.
 
